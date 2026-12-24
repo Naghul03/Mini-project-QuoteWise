@@ -1,0 +1,16 @@
+node_modules
+dist
+target
+backend/target
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+backend/.env
+*.log
+.DS_Store

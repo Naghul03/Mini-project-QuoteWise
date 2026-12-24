@@ -1,0 +1,15 @@
+package com.quotewise.model;
+
+public enum QuotationStatus {
+    DRAFT,
+    PENDING_REVIEW,
+    APPROVED,
+    REJECTED_BY_COMPANY,
+    SENT_TO_CUSTOMER,
+    UNDER_NEGOTIATION,
+    REVISION_REQUESTED,
+    ACCEPTED_BY_CUSTOMER,
+    REJECTED_BY_CUSTOMER,
+    EXPIRED,
+    SUPERSEDED
+}

@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: quotewise-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-quotewise_ai}
+      POSTGRES_USER: ${DB_USERNAME:-quotewise}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me_pg}
+    ports:
+      - "${PG_PORT:-5432}:5432"
+    volumes:
+      - quotewise_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-quotewise} -d ${DB_NAME:-quotewise_ai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mysql:
+    image: mysql:8.4
+    container_name: quotewise-mysql
+    restart: unless-stopped
+    profiles: ["mysql"]
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-mini}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-change_me_mysql}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - quotewise_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  quotewise_pg_data:
+  quotewise_mysql_data:
